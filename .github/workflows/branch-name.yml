@@ -1,0 +1,20 @@
+name: branch-name
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  branch-name:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 브랜치명 규칙 검사 (<역할>/<기능>)
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          if [[ "$BRANCH" =~ ^(airline|airport|consumer)/[a-z0-9][a-z0-9._-]*$ ]]; then
+            echo "OK: $BRANCH"
+          else
+            echo "::error::브랜치명 '$BRANCH'이(가) 규칙에 맞지 않습니다. 형식: airline/<기능> | airport/<기능> | consumer/<기능> (영문 소문자·숫자·-)"
+            exit 1
+          fi
