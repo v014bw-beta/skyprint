@@ -1,0 +1,28 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# data (원본·정제 결과는 커밋하지 않음)
+data/raw/*
+data/clean/*
+!data/**/.gitkeep
+*.parquet
+*.duckdb
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# node
+node_modules/
+dist/
+build/
+
+# os / editor
+.DS_Store
+.idea/
+.vscode/
