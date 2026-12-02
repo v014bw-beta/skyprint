@@ -11,7 +11,7 @@
 | 공항 | `airport/` | `airport/crowd-heatmap` |
 | 소비자 | `consumer/` | `consumer/leave-home-timeline` |
 
-규칙에 맞지 않는 브랜치는 PR에서 `branch-name` 검사가 실패해 머지할 수 없습니다.
+브랜치명은 자동 검사하지 않습니다. 팀 약속으로 지켜 주세요.
 
 ## PR
 - 리뷰 승인 1명 이상 필요 (새 커밋을 올리면 기존 승인은 무효)
