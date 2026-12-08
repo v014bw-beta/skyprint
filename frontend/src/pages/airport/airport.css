@@ -1,0 +1,97 @@
+.airport {
+  --airport: #00b894;
+  --danger: #d1343a;
+  --highlight: #1f2a6b;
+  --ink: #1d2329;
+  --ink-muted: #5c6670;
+  --line: #e6e9ec;
+  box-sizing: border-box;
+  height: 100vh;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  color: var(--ink);
+  display: grid;
+  /* 한 화면: 헤더 · 도면 · 표 · 막대 */
+  grid-template-rows: auto minmax(0, 1.45fr) auto minmax(0, 1fr);
+  gap: 10px;
+}
+.airport-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  border-top: 4px solid var(--airport);
+  padding-top: 8px;
+}
+.airport h1 { margin: 0 0 2px; font-size: 20px; }
+.airport h1 .now { font-size: 14px; font-weight: 600; color: var(--airport); margin-left: 6px; }
+.role-tag { margin: 0; color: var(--airport); font-weight: 700; font-size: 12px; }
+.caption { margin: 0; color: var(--ink-muted); font-size: 12px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.scale { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.scale input { width: 100px; }
+.badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; }
+.badge.live { background: #e3f7f1; color: #00664f; }
+.badge.snapshot { background: #eef0f3; color: var(--ink-muted); }
+.badge.sample, .badge.assumed { background: #fff3d6; color: #7a5200; }
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.card h2 { margin: 0 0 6px; font-size: 15px; }
+.card h2 small { font-weight: 400; color: var(--ink-muted); font-size: 12px; margin-left: 6px; }
+.chart-fill { flex: 1; min-height: 0; }
+
+.terminal-map { flex: 1; min-height: 0; width: 100%; display: block; }
+.terminal-map .building { fill: #f7f8fa; stroke: #d5dade; stroke-width: 1.5; }
+.terminal-map .zone.airside { fill: #eef1f6; stroke: #d5dade; }
+.terminal-map .zone-label { fill: var(--ink); font-size: 15px; font-weight: 600; }
+.terminal-map .zone-sub { fill: var(--ink-muted); font-size: 13px; }
+.terminal-map .counter { fill: #e4e8ec; }
+.terminal-map .counter-label { fill: var(--ink-muted); font-size: 13px; font-weight: 600; }
+.terminal-map .inflow { cursor: pointer; }
+.terminal-map .inflow-label { fill: var(--ink); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.terminal-map .road { fill: #d9dde2; }
+.terminal-map .road-label { fill: var(--ink-muted); font-size: 12px; letter-spacing: 0.04em; }
+.terminal-map .entry-title { font-size: 15px; font-weight: 600; }
+.terminal-map .entry-sub { fill: var(--ink-muted); font-size: 12px; }
+.terminal-map .hall { cursor: pointer; }
+.terminal-map .hall:focus { outline: none; }
+.terminal-map .hall:focus-visible rect { stroke: var(--highlight); stroke-width: 3; }
+.terminal-map .hall-name { font-size: 18px; font-weight: 600; }
+.terminal-map .hall-value { font-size: 17px; font-variant-numeric: tabular-nums; }
+.terminal-map .map-note { fill: var(--ink-muted); font-size: 12px; }
+
+/* 1행 히트맵: 칸 사이 2px 표면 간격, 바깥 모서리만 둥글게 */
+.hall-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 2px 0; }
+.hall-table td {
+  text-align: center;
+  padding: 14px 4px;
+  cursor: pointer;
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.3s;
+}
+.hall-table td:first-child { border-radius: 6px 0 0 6px; }
+.hall-table td:last-child { border-radius: 0 6px 6px 0; }
+.hall-table td:hover { outline-color: rgba(29, 35, 41, 0.35); }
+.hall-table td.selected { outline: 3px solid var(--highlight); outline-offset: -3px; }
+.hall-table td .cell-name { display: block; font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.hall-table td b { display: block; font-size: 20px; }
+.hall-table td span { font-size: 12px; }
+.heat-legend { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--ink-muted); }
+.heat-ramp { width: 220px; }
+.heat-bar { height: 10px; border-radius: 3px; background: linear-gradient(to right, rgba(0, 184, 148, 0.06), rgba(0, 184, 148, 1)); }
+.heat-ticks { display: flex; justify-content: space-between; font-size: 11px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.heat-legend small { margin-left: 6px; }
+
+.error { color: var(--danger); }
+.loading { color: var(--ink-muted); }
