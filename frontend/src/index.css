@@ -1,0 +1,7 @@
+:root {
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', system-ui, sans-serif;
+  background: #f6f7f9;
+  color: #1d2329;
+  -webkit-font-smoothing: antialiased;
+}
+body { margin: 0; }
