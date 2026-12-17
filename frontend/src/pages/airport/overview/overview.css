@@ -1,0 +1,198 @@
+/* 공항 개요 (시안 overview.html 의 스타일을 .sp 아래로 옮김) */
+.sp {
+  --ink: #172935;
+  --muted: #586e7b;
+  --line: #dae4e7;
+  --teal: #106960;
+  --hot: #b32f2d;
+  height: 100dvh;
+  overflow: hidden;
+  color: var(--ink);
+  background: #edf2f4;
+  font: 14px/1.45 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.sp *,
+.sp *::before,
+.sp *::after { box-sizing: border-box; }
+.sp [hidden] { display: none !important; }
+.sp button,
+.sp select { font: inherit; color: inherit; border: none; cursor: pointer; background: transparent; }
+.sp h1, .sp h2, .sp p { margin: 0; }
+.sp h1 { font-size: 21px; }
+.sp h2 { font-size: 15px; }
+.sp small, .sp .muted { font-size: 12px; color: var(--muted); }
+.sp strong { font-size: 32px; line-height: 1.22; letter-spacing: -1px; }
+.sp section { border: 1px solid var(--line); border-radius: 15px; background: white; padding: 12px 17px; min-width: 0; }
+.sp .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sp .hot { color: var(--hot); }
+
+/* 머리띠 */
+.sp-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 56px; padding: 0 2%; background: #0c1c2d; color: #e8f5ff; }
+.sp-header > b { letter-spacing: 3px; font-size: 17px; }
+.sp-header span { color: #8db0c3; }
+.sp-header .current-role { color: white; font-size: 14px; letter-spacing: 0; }
+
+/* 두 칸: 왼쪽 패널 · 오른쪽 지도 */
+.sp-main { display: grid; height: calc(100dvh - 56px); grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); grid-template-rows: minmax(0, 1fr); }
+.sp aside { padding: 12px 18px; min-height: 0; height: 100%; overflow: auto; scrollbar-gutter: stable; overscroll-behavior: contain; }
+.sp .home,
+.sp .inside { display: grid; gap: 9px; min-height: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.sp .home { grid-template-rows: auto auto auto auto 1fr; }
+.sp .inside { align-content: start; }
+
+/* 개요 카드 */
+.sp .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sp .pair > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.sp .peak { font-size: 24px; color: #086a65; display: block; padding: 5px 0; }
+.sp .bar { height: 5px; background: linear-gradient(90deg, #09736e 49.9%, white 49.9% 50.3%, #4088cf 50.3%); border-radius: 5px; margin-top: 5px; }
+.sp .alert { background: #fff4dc; color: #864705; padding: 12px; border-radius: 9px; margin: 7px 0; }
+.sp .alert.calm { background: #edf3f5; color: #43525e; }
+.sp .alert b { font-size: 22px; }
+.sp .alert span { font-size: 19px; font-weight: 650; }
+.sp .alert small { color: inherit; font-size: 15px; }
+.sp .extra:disabled { cursor: default; }
+.sp .tag { color: #11644f; background: #def5eb; border-radius: 18px; padding: 3px 9px; font-size: 12px; }
+.sp .term { border: 1px solid #dbe7eb; text-align: left; border-radius: 10px; padding: 7px 11px; margin-top: 7px; }
+.sp .term:hover, .sp .term.on { border-color: teal; background: #ecf8f7; }
+.sp .term strong { font-size: 23px; }
+.sp .sync-status { font-size: 11px; display: block; }
+
+/* 시간대별 예상 출국 여객 */
+.sp .chart { display: flex; flex-direction: column; min-height: 276px; }
+.sp .chart svg { flex: 1; width: 100%; height: 0; min-height: 182px; cursor: crosshair; }
+.sp .chart text { fill: var(--muted); font-size: 13px; }
+.sp output { display: block; background: #eaf4f5; color: #115d60; padding: 9px; border-radius: 8px; margin-top: 7px; min-height: 39px; text-align: center; font-size: 13px; }
+.sp output strong { font-size: 16px; }
+
+/* 터미널 상세 */
+.sp .inside nav { display: flex; align-items: center; justify-content: space-between; position: sticky; top: -12px; z-index: 4; background: #edf2f4; padding: 10px 0; }
+.sp .inside nav button { padding: 7px 11px; background: white; border-radius: 8px; }
+.sp .inside nav [aria-current] { color: white; background: var(--teal); }
+.sp .inside strong { letter-spacing: 0; }
+.sp .inside section.active { border-color: #138a84; box-shadow: 0 0 0 1px #138a84; outline: 2px solid #19827a; }
+.sp .metrics { display: grid; grid-template-columns: 1fr 1.15fr 1fr; margin: 13px 0; color: #192e3c; }
+.sp .metrics > div + div { border-left: 1px solid #e1e9ed; padding-left: 12px; }
+.sp .metrics small { display: block; }
+.sp .metrics strong { font-size: clamp(18px, 2vw, 25px); }
+.sp table { border-collapse: collapse; width: 100%; font-size: 13px; text-align: right; }
+.sp th, .sp td { padding: 5px 6px; border-bottom: 1px solid #e9eff2; white-space: nowrap; }
+.sp th:first-child { text-align: left; }
+.sp thead { background: #f0f5f7; color: #506471; font-size: 12px; }
+.sp tbody tr:hover { background: #f2f7fa; }
+.sp .wait { display: flex; align-items: center; gap: 10px; justify-content: flex-end; }
+.sp .wait b { min-width: 34px; }
+.sp .track { height: 6px; flex: 1; border-radius: 5px; background: #e7eef2; }
+.sp .track i { display: block; background: var(--tone); height: 100%; border-radius: 5px; }
+.sp .grade { font-weight: 600; color: var(--tone); }
+.sp .critical { color: var(--hot); background: #fff3f1; font-weight: 650; }
+.sp .status { display: flex; justify-content: space-between; gap: 5px; margin-top: 9px; flex-wrap: wrap; font-size: 12px; color: #546875; }
+.sp .split { display: flex; background: #edf2f6; border-radius: 5px; overflow: hidden; height: 8px; }
+.sp .split i { display: block; }
+.sp .arrival { border-top: 1px solid #e5eaed; margin-top: 10px; padding-top: 10px; }
+.sp .arrival strong { font-size: 25px; }
+
+/* 시간대별 여객 예고 히트맵 */
+.sp .matrix { overflow: auto; padding: 3px; }
+.sp .group { padding: 6px 3px; border-radius: 6px; }
+.sp .group.active { background: #ddf3ee; }
+.sp .group .row { margin: 3px 0 6px; }
+.sp .grid { display: grid; grid-template-columns: 44px repeat(24, 1fr); gap: 2px; min-width: 415px; text-align: center; font-size: 11px; align-items: center; }
+.sp .grid small { font-size: 11px; }
+.sp .grid button { border: 0; padding: 0; height: 20px; border-radius: 3px; cursor: pointer; }
+.sp .grid button:focus, .sp .grid button:hover { outline: 2px solid #15314a; }
+.sp .legend-ramp { display: inline-block; width: 72px; height: 9px; background: linear-gradient(90deg, #e3edf1, #08766f); border-radius: 5px; vertical-align: -1px; }
+
+/* 3D 지도 */
+.sp .map { position: relative; overflow: hidden; container-type: inline-size; background: #e9eef2; color: #16222c; height: 100%; min-height: 0; }
+.sp .map-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.sp .map-canvas.hover { cursor: pointer; }
+.sp .tools { position: absolute; bottom: 38px; left: 4%; right: 4%; display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none; }
+.sp .tools button { pointer-events: auto; border: 1px solid #426077; border-radius: 10px; padding: 9px 14px; margin-left: auto; background: #ddfff8; color: #083a3a; }
+.sp .credit { position: absolute; bottom: 8px; left: 4%; font-size: 11px; color: #374656; background: #fffd; }
+.sp .webgl-error { position: absolute; top: 45%; left: 10%; right: 10%; }
+.sp .map-hint { position: absolute; z-index: 6; pointer-events: none; padding: 10px 14px; color: #172c3d; background: #fffffff5; box-shadow: 0 4px 16px #10243220; border: 1px solid #bac8cf; border-radius: 10px; line-height: 1.55; font-size: 13px; white-space: nowrap; }
+.sp .map-hint b { font-size: 14px; }
+.sp .map-hint small { color: #596e79; font-size: 11px; }
+.sp .floor-bar { position: absolute; top: 12px; left: 4%; right: 4%; display: none; align-items: center; justify-content: space-between; gap: 6px; pointer-events: none; }
+.sp .back { pointer-events: auto; padding: 7px 11px; background: white; border-radius: 8px; color: #163348; border: 1px solid #cfd6de; }
+.sp.in-terminal .floor-bar { display: flex; }
+.sp.in-terminal .weather { display: none; }
+.sp.in-terminal .tools { bottom: 14px; }
+
+/* 날씨 카드 (예시) */
+.sp .weather { position: absolute; top: 4%; left: 4%; width: 92%; max-width: 740px; display: flex; align-items: center; color: #f3faff; background: #0c1b2cde; border: 1px solid #95bbd047; border-radius: 15px; backdrop-filter: blur(14px); padding: min(2cqw, 14px) 0; font-size: clamp(10px, 2.4cqw, 15px); white-space: nowrap; }
+.sp .weather .current { width: 29%; text-align: center; border-right: 1px solid #ffffff36; }
+.sp .wx-local { display: flex; justify-content: center; align-items: center; gap: 0.36em; font-size: 1.18em; }
+.sp .wx-local b { font-size: 1.85em; line-height: 1.25; }
+.sp .weather svg { display: block; width: 1.65em; color: #a4dbfa; }
+.sp .wx-obs { font-size: 0.85em; color: #c6d8e6; margin-top: 4px; }
+.sp .wx-hours { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); padding: 0 1%; }
+.sp .wx-hours div { display: grid; justify-items: center; gap: 3px; }
+.sp .weather small { font-size: 0.92em; color: #c6d8e6; }
+@container (max-width: 490px) {
+  .sp .wx-obs { white-space: normal; line-height: 1.2; padding: 0 1em; }
+  .sp .wx-local { gap: 0.2em; }
+  .sp .wx-local b { font-size: 1.55em; }
+}
+
+/* 디자인 설정 */
+.sp .style-btn,
+.sp .appearance { font: 14px/1.45 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', system-ui, sans-serif; color: #172e39; z-index: 10; background: #fff; border: 1px solid #ccd4d8; box-shadow: 0 6px 24px #1225371a; }
+.sp .style-btn { position: absolute; bottom: 38px; right: 100px; padding: 10px 13px; border-radius: 11px; display: flex; align-items: center; gap: 7px; font-weight: 600; }
+.sp .style-btn[aria-expanded='true'] { border-color: #11726b; color: #08685f; }
+.sp .appearance { position: fixed; right: calc(55% + 12px); top: 68px; max-height: calc(100dvh - 82px); width: min(354px, 96vw); border-radius: 16px; overflow: hidden; z-index: 40; display: flex; flex-direction: column; }
+.sp .pref-top, .sp .pref-bottom > div, .sp .pref-row { display: flex; align-items: center; gap: 8px; }
+.sp .pref-top { justify-content: space-between; padding: 12px 18px; font-size: 17px; border-bottom: 1px solid #e5eaee; }
+.sp .appearance button { font: inherit; cursor: pointer; color: inherit; border: 1px solid #d6dfe2; background: white; border-radius: 8px; padding: 7px 10px; white-space: nowrap; }
+.sp .appearance button:hover { background: #edf6f5; }
+.sp .appearance .pref-close { font-size: 22px; line-height: 1; border: 0; }
+.sp .pref-fields { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 16px; }
+.sp .pref-fields details { border-bottom: 1px solid #e3eaec; padding: 8px 0; }
+.sp .pref-fields summary { cursor: pointer; font-weight: 650; padding: 5px 0; }
+.sp .pref-row { font-size: 13px; min-height: 41px; gap: 6px; }
+.sp .pref-row label { width: 78px; flex-shrink: 0; }
+.sp .pref-row.dim label { width: 110px; }
+.sp .pref-row input[type='range'] { flex: 1; min-width: 35px; accent-color: #106d67; cursor: pointer; margin: 0; }
+.sp .pref-row span { font-size: 12px; width: 54px; text-align: right; color: #455c66; }
+.sp .pref-row input[type='color'] { width: 32px; height: 30px; border-radius: 7px; background: #fff; padding: 1px; border: 1px solid #ccd4d8; cursor: pointer; }
+.sp .pref-row input[type='text'] { margin-left: auto; width: 94px; font: 13px monospace; border: 1px solid #d9dfe3; border-radius: 6px; padding: 5px; }
+.sp .pref-bottom { border-top: 1px solid #dfe6e8; padding: 13px 16px; }
+.sp .appearance .pref-save { margin-left: auto; background: #086961; color: white; border-color: #086961; }
+.sp .pref-msg { color: #526873; font-size: 12px; margin: 9px 0; }
+.sp .appearance .pref-bottom > div:last-child button { font-size: 12px; border: none; padding: 2px; color: #09665f; }
+
+/* 안내 상자 */
+.sp dialog { border: none; border-radius: 18px; width: min(400px, 94vw); color: inherit; padding: 22px; }
+.sp dialog::backdrop { background: #06132266; }
+.sp dialog p { padding: 9px 0; border-bottom: 1px solid #dfebef; }
+.sp dialog button { padding: 6px; background: #edf3f5; border-radius: 8px; }
+
+@media (max-width: 1050px) {
+  .sp-header span { display: none; }
+  .sp aside { padding: 10px; }
+  .sp .tools button { padding: 8px; }
+  .sp .chart svg { height: auto; flex: auto; }
+  .sp .alert b { font-size: 18px; }
+  .sp .alert span, .sp .peak { font-size: 16px; }
+  .sp .pair > div + div { padding-left: 8px; }
+  .sp .term { padding: 6px; }
+  .sp .term .row, .sp .row { flex-wrap: wrap; }
+  .sp section { padding: 10px; }
+  .sp strong { font-size: 25px; }
+}
+@media (max-width: 760px) {
+  .sp-main { grid-template-columns: 100%; grid-template-rows: 47% 53%; }
+  .sp .map { grid-row: 1; }
+  .sp aside { grid-row: 2; padding: 10px; }
+  .sp .tools { bottom: 8px; }
+  .sp .credit { display: none; }
+  .sp .inside nav { top: -10px; }
+  .sp .appearance { top: auto; right: 2vw; bottom: 6px; max-height: 51dvh; }
+  .sp .style-btn { bottom: 10px; right: 86px; font-size: 12px; padding: 7px; }
+}
+@media (max-width: 480px) {
+  .sp td, .sp th { padding: 5px 3px; font-size: 12px; }
+  .sp .metrics > div + div { padding-left: 6px; }
+  .sp .wait { gap: 3px; }
+}
